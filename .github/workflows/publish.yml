@@ -1,0 +1,123 @@
+name: Publish a version
+
+# Takes a finished release zip, makes the files the setup downloads, compares every file again, and publishes them as one GitHub release.
+# The zip's direct link is the repository secret SOURCE_URL. It is never shown.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag, also the version's short name (releases/<tag>.md and releases/<tag>.txt must exist)"
+        required: true
+        default: "beta-1"
+      title:
+        description: "Name of the version, as the setup shows it"
+        required: true
+        default: "Beta 1"
+      sha256:
+        description: "SHA-256 of the release zip"
+        required: true
+        default: "7cea2548ce538baccc5fcf677f97e7ec85004675cd729408f0b3b16b4a583fcf"
+      size:
+        description: "Size of the release zip in bytes (0: not compared)"
+        required: true
+        default: "2328703448"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      TAG: ${{ inputs.tag }}
+      TITLE: ${{ inputs.title }}
+      SHA256: ${{ inputs.sha256 }}
+      SIZE: ${{ inputs.size }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - name: Check the inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [[ "$TAG" =~ ^[a-z0-9][a-z0-9.-]{0,38}[a-z0-9]$ && "$TAG" != *..* ]] || { echo "::error::The tag may only have a-z, 0-9, dots and hyphens."; exit 1; }
+          [[ "$SHA256" =~ ^[0-9a-fA-F]{64}$ && "$SIZE" =~ ^[0-9]+$ ]] || { echo "::error::SHA-256 or size is not in order."; exit 1; }
+          test -s "releases/$TAG.md" && test -s "releases/$TAG.txt" || { echo "::error::releases/$TAG.md or releases/$TAG.txt is missing."; exit 1; }
+          python3 --version
+          df -h "$RUNNER_TEMP"
+          # A draft left by an earlier run that failed is made again; a published release is never changed.
+          state=$(gh release list --limit 100 --json tagName,isDraft --jq "map(select(.tagName == \"$TAG\")) | if length == 0 then \"none\" elif any(.isDraft | not) then \"published\" else \"draft\" end")
+          echo "Release $TAG: $state"
+          if [ "$state" = published ]; then echo "::error::$TAG is published already. Use another tag."; exit 1; fi
+          if [ "$state" = draft ]; then gh release delete "$TAG" --yes; fi
+
+      - name: Get the newest list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          count=$(gh release list --limit 1 --exclude-drafts --exclude-pre-releases --json tagName --jq length)
+          if [ "$count" = 0 ]; then
+            echo "No earlier version: every file is made."
+          else
+            gh release download --pattern latest.json --output "$RUNNER_TEMP/previous.json"
+          fi
+
+      - name: Fetch the release zip
+        env:
+          SOURCE_URL: ${{ secrets.SOURCE_URL }}
+        run: |
+          [ -n "$SOURCE_URL" ] || { echo "::error::The repository secret SOURCE_URL is not set."; exit 1; }
+          code=0
+          printf 'url = "%s"\n' "$SOURCE_URL" | curl -q --config - --silent --fail --location --proto '=https' --proto-redir '=https' \
+            --retry 5 --retry-delay 10 --connect-timeout 30 --output "$RUNNER_TEMP/source.zip" 2>/dev/null || code=$?
+          [ "$code" = 0 ] || { echo "::error::The zip could not be fetched (curl error $code)."; exit 1; }
+          python3 online/publish_version.py source "$RUNNER_TEMP/source.zip" --sha256 "$SHA256" --size "$SIZE" --out "$RUNNER_TEMP/release"
+
+      - name: Make the files
+        run: |
+          previous=()
+          if [ -f "$RUNNER_TEMP/previous.json" ]; then previous=(--previous "$RUNNER_TEMP/previous.json"); fi
+          python3 online/publish_version.py build "$RUNNER_TEMP/release" --build "$TAG" --label "$TITLE" --tag "$TAG" --notes-file "releases/$TAG.txt" \
+            --pool "$RUNNER_TEMP/pool" --out "$RUNNER_TEMP/upload" --workers 3 "${previous[@]}"
+          df -h "$RUNNER_TEMP"
+
+      - name: Compare every file again
+        run: python3 online/publish_version.py verify "$RUNNER_TEMP/upload" --release "$RUNNER_TEMP/release" --previous-assets-ok
+
+      - name: Upload to a draft, compare, publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          rm -rf "$RUNNER_TEMP/release"
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Total War: Crimea, $TITLE" --notes-file "releases/$TAG.md"
+          for file in "$RUNNER_TEMP"/upload/*; do
+            for try in 1 2 3 4; do
+              if gh release upload "$TAG" "$file" --clobber; then break; fi
+              [ "$try" != 4 ] || { echo "::error::$(basename "$file") could not be uploaded."; exit 1; }
+              sleep $((try * 20))
+            done
+          done
+          gh release view "$TAG" --json assets --jq .assets | python3 online/publish_version.py uploaded "$RUNNER_TEMP/upload"
+          gh release edit "$TAG" --draft=false --prerelease=false --latest
+          echo "Published." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Read the published list as the setup does
+        run: |
+          sleep 15
+          curl -q --silent --show-error --fail --location --retry 5 --retry-all-errors --retry-delay 15 \
+            "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/latest.json" --output "$RUNNER_TEMP/live.json"
+          cmp "$RUNNER_TEMP/live.json" "$RUNNER_TEMP/upload/latest.json"
