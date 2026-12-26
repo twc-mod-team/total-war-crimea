@@ -1,0 +1,125 @@
+TOTAL WAR: CRIMEA - CREDITS
+This file lists the outside assets that ship in this build (the version is named in the installer and in the changelog of the folder).
+
+Total War: Crimea is an unofficial fan modification. It is not made or endorsed by SEGA or The Creative Assembly.
+
+
+BASE AND MAP
+
+Campaign map: Expanded Empire Total War (EETW) by stefastra, used with permission.
+  https://www.moddb.com/mods/expanded-etw
+  Bundled version: EETW 2.1 (release R21r_v2_1). Map redistribution permission granted by the author on 2026-11-20.
+  EETW's README.txt and FLAG_CREDITS.txt are included unchanged in the TWC_docs folder.
+  EETW's flag art is CC BY-SA; FLAG_CREDITS.txt names the artists.
+  Crimea corrects a few data rows inside patch_z_expanded_map.pack and does not install EETW's optional historical-AI pack.
+  The repair of the original game's start-up crash in Empire.exe is the one EETW 2.3 uses (heap lock, stefastra).
+
+Empire: Total War, Napoleon: Total War and Shogun 2: Fall of the Samurai are by The Creative Assembly (SEGA).
+Total War is a trademark of SEGA.
+
+
+SHIP MODELS
+Reconstructions from source geometry, refined against period photographs and plates. Built by the Total War: Crimea team unless named here.
+
+- CSS Virginia, USS Cairo, USS Monitor and the monitor turret variants: by martyn169 (Sketchfab, CC BY 4.0), https://sketchfab.com/martyn169
+  CSS Mississippi is our build and reuses the CSS Virginia textures.
+- HMS Warrior, Kotetsu, Kaiyo Maru, Kasuga, Kanko Maru, Kanrin Maru, Kaiten, Chiyodagata, USS Roanoke and L'Ocean: from the Shogun 2: Fall of the Samurai ship geometry (The Creative Assembly), reconstructed and retextured by the team.
+- Yangwei, Jiyuan, Songdao, Gwangje, Hansa, Victorieuse and the Dingyuan-type barbette battleship: from the geometry of the Total FotS: Fall of the Dragon Empire mod by kwonrb, Mikan and 소바콘, reconstructed and refined against period photographs and plates. Used with the team's permission. https://www.moddb.com/mods/total-fotsfall-of-the-dragon-empire
+- Fregatten Jylland (4th and 5th rate screw ships): Fredo6, SketchUp 3D Warehouse, https://3dwarehouse.sketchup.com/model/72d6957a28f773efac94680e98651ebe/Jylland-Frigate
+- RMS Teutonic: by krprom (Sketchfab, CC BY), https://sketchfab.com/krprom
+- The sailing and steam ships named by gun count (the 38-gun frigate and 38-gun steam frigate, the 50-, 58-, 64-, 80- and 98-gun ships, the 80-gun steam ship, and the 140- and 170-gun ships) are Napoleon: Total War ships by The Creative Assembly.
+  They came to Empire through the Naval Complete mod by Gromazeka, https://imtw.ru/topic/78648-naval-complete-mod-empire-total-war/
+- Everything else in the ship set, apart from the ships named above (the screw and paddle classes, USS Onondaga, Gloire, Roma, Venezia, Principe di Carignano, Re d'Italia, Tegetthoff, Kaiser Max, Galena, New Ironsides, Vasilissa Olga, Mesudiye, Numancia and the hero ships) was built by the Total War: Crimea team.
+
+
+GUN AND UNIT MODELS
+- Krupp 75mm 1880 (Russian 9-pdr M1877 battery): by Romania 100 - Marea Unire (Acum100ani.ro), CC BY 4.0, https://sketchfab.com/3d-models/999dddb0b7904ef89fee9367e544116d
+- Armstrong, Parrott and Gatling guns, the naval breech-loaders (small, medium and large) and the torpedo tube: from Shogun 2: Fall of the Samurai (The Creative Assembly), reconstructed by the team.
+- Field and siege guns (Armstrong, Parrott, Napoleon, Krupp, De Bange, Lahitolle, Reffye and others): from the Total FotS: Fall of the Dragon Empire mod by kwonrb, Mikan and 소바콘, used with permission, reconstructed and refined against period photographs and plates. https://www.moddb.com/mods/total-fotsfall-of-the-dragon-empire
+- 47 mm Hotchkiss quick-firing naval gun: based on "47mm Hotchkiss" by martyn169 (Sketchfab, CC BY 4.0), https://sketchfab.com/3d-models/47mm-hotchkiss-51f12290619f40b1ad4496a74373c1bd, adapted by the team.
+- Zouave rifle infantry (model and textures): from the American Civil War II mod for Empire by WARBOSS1863 and the ACW mod team, used with permission. https://www.moddb.com/mods/acwii-the-american-civil-war-ii
+
+
+FLAGS
+The flags of the new nations (Central America, the Confederate States, Cuba, Haiti, the Orange Free State, Paraguay, Texas, the Transvaal and the Zulu Kingdom) were drawn by the Total War: Crimea team after the historical flag designs.
+
+
+LOADING SCREENS
+Public-domain paintings from Wikimedia Commons, cropped and colour-graded.
+- La bataille de l'Alma (Eugène Lami), https://commons.wikimedia.org/wiki/File:La_bataille_de_l%27Alma,_le_20_septembre_1854.jpg
+- Batalla de Boyacá (Martín Tovar y Tovar), https://commons.wikimedia.org/wiki/File:Batalla_de_Boyaca_de_Martin_Tovar_y_Tovar.jpg
+- Battle of Calatafimi (Remigio Legat), https://commons.wikimedia.org/wiki/File:Battle_of_Calatafimi.jpg
+- Battle of Gettysburg (Thure de Thulstrup), https://commons.wikimedia.org/wiki/File:Battle_of_Gettysburg_LCCN2003663828.jpg
+- Battle of Hampton Roads (Kurz & Allison), https://commons.wikimedia.org/wiki/File:Battle_of_Hampton_Roads_3g01752u_(cropped).jpg
+- Die Schlacht von Königgrätz am 3. Juli 1866 (Georg Bleibtreu), https://commons.wikimedia.org/wiki/File:Georg_Bleibtreu_-_Die_Schlacht_von_K%C3%B6niggr%C3%A4tz_am_3._Juli_1866.jpg
+- Charge of the Light Cavalry Brigade, 25th Oct. 1854 (William Simpson), https://commons.wikimedia.org/wiki/File:William_Simpson_-_Charge_of_the_light_cavalry_brigade,_25th_Oct._1854,_under_Major_General_the_Earl_of_Cardigan.jpg
+- Seeschlacht bei Lissa 1866 (Rammstoss) (Carl Frederik Sørensen), https://commons.wikimedia.org/wiki/File:Soerensen_Seeschlacht_bei_Lissa_1866_Rammstoss.jpg
+- Seeschlacht bei Lissa 1866 mit Linienschiff Kaiser (Josef Püttner), https://commons.wikimedia.org/wiki/File:Josef_P%C3%BCttner_Seeschlacht_bei_Lissa_1866_mit_Linienschiff_Kaiser.jpg
+- The Defence of Rorke's Drift (Alphonse de Neuville), https://commons.wikimedia.org/wiki/File:Alphonse_de_Neuville_-_The_defence_of_Rorke%27s_Drift_1879_-_Google_Art_Project.jpg
+- Otto von Bismarck geleitet Kaiser Napoleon III (Wilhelm Camphausen), https://commons.wikimedia.org/wiki/File:1877_Camphausen_Otto_von_Bismarck_geleitet_Kaiser_Napoleon_III_anagoria.JPG
+- Battle of Sinop (Ivan Aivazovsky), https://commons.wikimedia.org/wiki/File:Battle_of_Sinop.jpg
+- The Thin Red Line (Robert Gibb), https://commons.wikimedia.org/wiki/File:Robert_Gibb_-_The_Thin_Red_Line.jpg
+
+
+MUSIC
+- Main-menu theme: Franz von Suppé, Light Cavalry Overture, performed by the United States Marine Band ("The President's Own"). Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Overture_to_Light_Cavalry_-_U.S._Marine_Band.ogg
+
+
+UNIT CARDS (ship cards)
+Cropped and graded from public-domain period images on Wikimedia Commons unless noted. Authors are as named on each Commons file page.
+- Corveta portugueza Bartholomeu Dias: https://commons.wikimedia.org/wiki/File:Corveta_portugueza_Bartholomeu_Dias.jpg
+- Radkorvette DER KÖNIGLICHE ERNST AUGUST (Lüder Arenhold): https://commons.wikimedia.org/wiki/File:Radkorvette_DER_K%C3%96NIGLICHE_ERNST_AUGUST_der_Reichsflotte_um_1850.jpg
+- La Gloire: https://commons.wikimedia.org/wiki/File:LaGloirePhotograph.jpg
+- Guadalupe (George Hawkins): https://commons.wikimedia.org/wiki/File:Guadalupe_Frigate_1842_(Mexico).jpg
+- HMS Warrior, photo by geni, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:HMS_warriorjune20092.jpg
+- L'Océan (Neurdein): https://commons.wikimedia.org/wiki/File:Ocean-Neurdein-img_3121.jpg
+- Lübeck (Lüder Arenhold): https://commons.wikimedia.org/wiki/File:L%C3%BCder_Arenhold_%E2%80%93_Radkorvette_%E2%80%9EL%C3%BCbeck%E2%80%9C.png
+- Mesudiye: https://commons.wikimedia.org/wiki/File:Ottoman_ironclad_Mesudiye2.jpg
+- HMS Gorgon (Oswald Brierly): https://commons.wikimedia.org/wiki/File:Gorgon.jpg
+- USS Powhatan (U.S. Navy photograph NH 48102): https://commons.wikimedia.org/wiki/File:USS_Powhatan_(1850)_photograph_NH_48102.jpg
+- HMS Terrible, 1845 engraving (Edwin Weedon): https://commons.wikimedia.org/wiki/File:HMS_Terrible_(1845)_engraving_of_1845.png
+- Numancia (Rafael Monleón y Torres): https://commons.wikimedia.org/wiki/File:Spanish_armoured_frigate_Numancia_-_Rafael_Monle%C3%B3n_y_Torres.png
+- Osmanieh (Personal Archive of Abdulhamid II): https://commons.wikimedia.org/wiki/File:Ottoman_Ironclad_Osmaniye.jpg
+- Principe di Carignano: https://commons.wikimedia.org/wiki/File:Principe_di_carignano_(1863).jpg
+- Re d'Italia: https://commons.wikimedia.org/wiki/File:Re_d%27Italia.jpg
+- Roma: https://commons.wikimedia.org/wiki/File:Roma_pirofregata_corazzata.jpg
+- SMS Erzherzog Ferdinand Max: https://commons.wikimedia.org/wiki/File:SMS_Erzherzog_Ferdinand_Max_after_1880.jpg
+- SMS Kaiser Max (Karl Gogg collection): https://commons.wikimedia.org/wiki/File:SMS_Kaiser_Max_illustration.tif
+- SMS König Wilhelm (no restrictions on the Commons page): https://commons.wikimedia.org/wiki/File:SMS_K%C3%B6nig_Wilhelm_at_Gravesend.jpg
+- SMS Tegetthoff (U.S. Navy): https://commons.wikimedia.org/wiki/File:SMS_Tegetthoff.png
+- USS Galena (Oscar Parkes): https://commons.wikimedia.org/wiki/File:USS_Galena_watercolor_NH59541.jpg
+- USS New Ironsides: https://commons.wikimedia.org/wiki/File:New_ironsides_sails.jpg
+- Vasco da Gama (Symonds & Co.): https://commons.wikimedia.org/wiki/File:Portuguese_ironclad_Vasco_da_Gama_1895_IWM_Q_22436.jpg
+- Vasilefs Georgios: https://commons.wikimedia.org/wiki/File:Basileos_Georgios_(1867).jpg
+- Vasilissa Olga: https://commons.wikimedia.org/wiki/File:Vasilissa_Olga_ship.jpg
+- Venezia: https://commons.wikimedia.org/wiki/File:Venezia_pirofregata_corazzata.jpg
+
+- The cards of the Barbette battleship, HMS Duke of Wellington, HMS Victoria and HMS St Jean d'Acre are renders of the team's own models (the Barbette battleship hull is credited under Ship models).
+
+
+BUILDING ICONS (campaign)
+Period images from Wikimedia Commons. Licences as shown on each file page.
+- Admiralty office, Whitehall, 1760 (D. Cunego): https://commons.wikimedia.org/wiki/File:Admiralty_office_Whitehall_1760_D_Cunego.jpg
+- Fra Holden, 1850 (August Cappelen): https://commons.wikimedia.org/wiki/File:August_Cappelen._Fra_Holden,_1850.jpg
+- Baines 1835 Weaving Shed (Baines): https://commons.wikimedia.org/wiki/File:Baines_1835-Weaving_Shed.png
+- Burlington House, ILN 1874: https://commons.wikimedia.org/wiki/File:Burlington_House_ILN_1874.jpg
+- Faraday Michael Christmas lecture (after Alexander Blaikley): https://commons.wikimedia.org/wiki/File:Faraday_Michael_Christmas_lecture.jpg
+- Founders Hall, Naval War College (Leonard J. DeFrancisci), CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Founders_Hall_(Naval_War_College)_001.jpg
+- Horse Guards (Judges Ltd.): https://commons.wikimedia.org/wiki/File:Horse_Guards_(22790321321).jpg
+- The Colonnade of Queen Mary's House, Greenwich (James Holland): https://commons.wikimedia.org/wiki/File:James_Holland_-_The_Colonnade_of_Queen_Mary%27s_House,_Greenwich_-_Google_Art_Project.jpg
+- Krupp factory 1880: https://commons.wikimedia.org/wiki/File:Krupp_factory_1880.jpg
+- Manchester from Kersal Moor (William Wyld, 1857): https://commons.wikimedia.org/wiki/File:Manchester_from_Kersal_Moor_William_Wylde_(1857).jpg
+- Salt Grammar School, Saltaire (michael ely), CC BY-SA 2.0: https://commons.wikimedia.org/wiki/File:Salt_Grammar_School,_Saltaire_-_geograph.org.uk_-_727146.jpg
+- The New Houses of Parliament: https://commons.wikimedia.org/wiki/File:The_New_Houses_of_Parliament_(BM_1936,0421.148).jpg
+- The Review at Spithead, ILN 1867 (Edwin Weedon): https://commons.wikimedia.org/wiki/File:The_Review_at_Spithead_-_ILN_1867.jpg
+- Troop Boats ready for Service at Chatham Dockyard, ILN 1878: https://commons.wikimedia.org/wiki/File:Troop_Boats_ready_for_Service_at_Chatham_Dockyard._ILN0-1878-0511-0004.jpeg
+- University Museum, Oxford, interior court (Wellcome Collection), CC BY 4.0: https://commons.wikimedia.org/wiki/File:University_Museum,_Oxford;_the_interior_court_showing_orname_Wellcome_V0014199.jpg
+- Other campaign building icons and the technology-tree icons are our own work.
+
+
+TOOLS (used to make the mod; not shipped in the game)
+RPFM by Frodo45127; etwng by taw; rmv2_anim_blender_import_export by robert-d-schultz (GPL-3.0); Blender; GIMP; Ghidra; x64dbg; Python and Pillow.
+
+
+THANKS
+stefastra and the EETW project; kwonrb, Mikan and 소바콘; martyn169; The Creative Assembly; the Total War modding community; everyone who tests and reports bugs.
