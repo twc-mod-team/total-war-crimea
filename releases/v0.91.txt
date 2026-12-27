@@ -1,0 +1,1 @@
+v0.91 (Beta 1), corrections. A content beta: new and reworked units and ships, technology and economy from 1700 to 1900. No event chains and no new computer AI yet. Please start a new campaign.
