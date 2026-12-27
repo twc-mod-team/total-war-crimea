@@ -2,6 +2,8 @@
 
   publish_version.py source ZIP --sha256 HEX [--size BYTES] --out FOLDER
       check the release zip, unpack it, delete the zip
+  publish_version.py overlay RELEASE --files FOLDER
+      put corrected text files over the ones of the unpacked release; manifest.json and the checksum lists follow
   publish_version.py build RELEASE --build beta-1 --label "Beta 1" --tag beta-1 --notes-file FILE --out FOLDER --pool FOLDER [--previous latest.json]
       big files (over 20 MB) become <sha256>.xz, everything else core-<build>.xz, and latest.json lists them for the setup.
       What the previous latest.json lists already is not made again: the new list points to the older release.
@@ -84,6 +86,58 @@ def source(archive, digest, size, out):
                     shutil.copyfileobj(stream, file, BLOCK)
     archive.unlink()
     say(f"The zip is right. {len(files_of(out))} files unpacked.")
+
+
+# ---- corrected texts ---------------------------------------------------------------------------------------------------------
+
+def replace_file(path, data):
+    """A new file in its place: the old one may be a hard link to another folder's file."""
+    fresh = path.with_name(path.name + ".new")
+    fresh.write_bytes(data)
+    os.replace(fresh, path)
+
+
+def overlay(release, folder):
+    """Only text files that the release has already; everything else needs a new release zip."""
+    fresh = {name: path.read_bytes() for name, path in files_of(folder).items()}
+    if not fresh:
+        raise SystemExit("There is no corrected file")
+    before = sums(release)
+    for name, data in fresh.items():
+        if not name.endswith(".txt") or name.endswith("SHA256SUMS.txt") or name.startswith("runtime/") or name not in before:
+            raise SystemExit(f"{name}: only .txt files that the release has already can be corrected like this")
+        data.decode("utf-8")
+        if hashlib.sha256(data).hexdigest() == before[name]:
+            raise SystemExit(f"{name} is the same as in the release")
+    text = (release / "manifest.json").read_text("utf-8")
+    manifest = json.loads(text)
+    ways = [way for way in ({"indent": 2, "ensure_ascii": ascii} for ascii in (True, False)) if json.dumps(manifest, **way) == text.rstrip("\n")]
+    if not ways:
+        raise SystemExit("manifest.json has an unusual layout")
+
+    def follow(part):
+        if isinstance(part, dict):
+            data = fresh.get(part.get("source")) if isinstance(part.get("source"), str) else None
+            if data is not None:
+                facts = {"sha256": hashlib.sha256(data).hexdigest(), "md5": hashlib.md5(data).hexdigest(), "size": len(data)}
+                part.update({key: value for key, value in facts.items() if key in part})
+        for item in part.values() if isinstance(part, dict) else part if isinstance(part, list) else ():
+            follow(item)
+    follow(manifest)
+    changed = dict(fresh)
+    after = json.dumps(manifest, **ways[0]) + text[len(text.rstrip("\n")):]
+    if after != text:
+        changed["manifest.json"] = after.encode("utf-8")
+    for listing in ("setup/SHA256SUMS.txt", "SHA256SUMS.txt"):          # the big list also has the small one in it
+        if not (release / listing).is_file():
+            continue
+        rows = (release / listing).read_text("utf-8").splitlines()
+        new = [f"{hashlib.sha256(changed[name]).hexdigest()}  {name}" if name in changed else row for row in rows for name in [row.split("  ", 1)[1]]]
+        if new != rows:
+            changed[listing] = ("\n".join(new) + "\n").encode("utf-8")
+    for name, data in changed.items():
+        replace_file(release / name, data)
+        say(f"corrected: {name}")
 
 
 # ---- the assets --------------------------------------------------------------------------------------------------------------
@@ -250,9 +304,9 @@ def uploaded(folder, assets):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["source", "build", "verify", "uploaded"])
+    parser.add_argument("what", choices=["source", "overlay", "build", "verify", "uploaded"])
     parser.add_argument("path", type=Path)
-    for name in ("out", "pool", "previous", "notes-file", "release"):
+    for name in ("out", "pool", "previous", "notes-file", "release", "files"):
         parser.add_argument("--" + name, type=Path)
     for name in ("build", "label", "tag", "sha256"):
         parser.add_argument("--" + name)
@@ -265,6 +319,8 @@ def main():
         if not re.fullmatch(r"[0-9a-fA-F]{64}", args.sha256 or ""):
             parser.error("--sha256 must be 64 characters 0-9 a-f")
         source(args.path, args.sha256, args.size, args.out)
+    elif args.what == "overlay":
+        overlay(args.path, args.files)
     elif args.what == "build":
         release, out, pool = args.path.resolve(strict=True), args.out.resolve(), args.pool.resolve()
         if release in (out, *out.parents, pool, *pool.parents):
