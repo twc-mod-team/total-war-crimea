@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag, also the version's short name (releases/<tag>.md and releases/<tag>.txt must exist)"
+        description: "Tag, also the version's short name (releases/<tag>.md and releases/<tag>.txt must exist; corrected text files may lie in releases/<tag>/files)"
         required: true
-        default: "beta-1"
+        default: "v0.91"
       title:
         description: "Name of the version, as the setup shows it"
         required: true
-        default: "Beta 1"
+        default: "v0.91 (Beta 1)"
       sha256:
         description: "SHA-256 of the release zip"
         required: true
@@ -85,6 +85,14 @@ jobs:
             --retry 5 --retry-delay 10 --connect-timeout 30 --output "$RUNNER_TEMP/source.zip" 2>/dev/null || code=$?
           [ "$code" = 0 ] || { echo "::error::The zip could not be fetched (curl error $code)."; exit 1; }
           python3 online/publish_version.py source "$RUNNER_TEMP/source.zip" --sha256 "$SHA256" --size "$SIZE" --out "$RUNNER_TEMP/release"
+
+      - name: Put in the corrected texts
+        run: |
+          if [ -d "releases/$TAG/files" ]; then
+            python3 online/publish_version.py overlay "$RUNNER_TEMP/release" --files "releases/$TAG/files"
+          else
+            echo "None for $TAG."
+          fi
 
       - name: Make the files
         run: |
