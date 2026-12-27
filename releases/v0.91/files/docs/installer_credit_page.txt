@@ -1,0 +1,37 @@
+==========================================================================
+ TOTAL WAR: CRIMEA  -  BUNDLED MOD: EXPANDED EMPIRE TOTAL WAR (EETW)
+==========================================================================
+
+Total War: Crimea is built on the campaign map of Expanded Empire Total
+War (EETW), made by stefastra. EETW is installed together with Crimea,
+with the author's permission (granted 2026-11-20).
+
+   Campaign map: Expanded Empire Total War (EETW) by stefastra
+   https://www.moddb.com/mods/expanded-etw
+   Bundled version: EETW 2.1 (release R21r_v2_1)
+
+What this installer puts in your game for EETW:
+  - the two EETW map packs and the campaign map files;
+  - EETW's changes to Empire.exe (camera and world size for the larger
+    map, crash guards, faster AI turns), carried inside Crimea's own
+    Empire.exe; and the EETW English text, which Crimea extends.
+
+What differs from the standalone EETW (the only changes):
+  - EETW's optional "historical AI" pack is NOT installed. It is not
+    supported together with Crimea.
+  - A few data rows inside patch_z_expanded_map.pack are corrected for
+    Crimea. Crimea also supplies its own campaign start file and script.
+  - EETW's crash-report shortcut and Windows crash-dump setting are not
+    installed by this installer.
+
+If you already have EETW installed:
+  - the same bundled version is kept exactly as it is;
+  - any other version or a modified copy is backed up first, and only
+    replaced if you say yes. Uninstalling Crimea puts your files back.
+
+Uninstalling Crimea removes EETW only if this installer installed it.
+
+EETW's flag art is by third parties (CC BY-SA); EETW's own README and
+FLAG_CREDITS.txt are copied to the TWC_docs folder unchanged.
+Please report problems with Crimea to the Crimea page, not to the EETW
+author.

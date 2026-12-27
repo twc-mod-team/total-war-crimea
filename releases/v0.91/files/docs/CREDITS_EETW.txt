@@ -1,0 +1,19 @@
+TOTAL WAR: CRIMEA - CREDITS (EETW section)
+
+BASE AND MAP
+Campaign map: Expanded Empire Total War (EETW) by stefastra, bundled with permission.
+  https://www.moddb.com/mods/expanded-etw
+  Bundled version: EETW 2.1 (release R21r_v2_1). Map redistribution permission granted by the author on 2026-11-20.
+  EETW's README.txt and FLAG_CREDITS.txt are included unchanged (TWC_docs folder). EETW's flag art is CC BY-SA, see FLAG_CREDITS.txt.
+  Crimea corrects a few data rows inside patch_z_expanded_map.pack and does not install EETW's optional historical-AI pack.
+Empire: Total War, Napoleon: Total War and Shogun 2: Fall of the Samurai are by The Creative Assembly (SEGA). Total War is a trademark of SEGA.
+This is an unofficial fan modification.
+
+CREDITED ELSEWHERE (full list: the README credits block)
+Dragon Empire ships and guns: from the geometry of the Total FotS: Fall of the Dragon Empire mod by kwonrb, Mikan and 소바콘.
+  https://www.moddb.com/mods/total-fotsfall-of-the-dragon-empire  (used with the team's permission)
+  Our reconstructions, refined against period photographs and plates.
+Every other credit (ship and gun models, loading screens, music, unit cards, building icons, tools): see README.txt, Credits.
+
+THANKS
+stefastra and the EETW project; kwonrb, Mikan and 소바콘; martyn169; The Creative Assembly; the Total War modding community.
